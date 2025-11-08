@@ -1,0 +1,16 @@
+
+创建模板测试用例
+{
+    "name":"订单通知",
+    "content":"亲爱的${user_name},您的订单${order_id}已发货.",
+    "subject": "订单发货了",
+    "channel":1
+}
+
+
+{
+    "name":"逾期通知",
+    "content":"亲爱的${user_name},您的账户${account_id},在${time}时间段内，没有进行白条还款，还款金额为${money}.",
+    "subject": "账单逾期",
+    "channel": 1
+}

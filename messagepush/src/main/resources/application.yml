@@ -1,0 +1,73 @@
+server:
+  port: 8080
+
+
+spring:
+  # 配置数据库
+  datasource:
+    url: jdbc:mysql://localhost:3306/message_push?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=UTC
+    username: root
+    password: *********
+
+  # 配置mybatis
+  mybatis-plus:
+    configuration:
+      map-underscore-to-camel-case: true  # 驼峰命名
+      cache-enabled: false  # 是否开启二级缓存
+    global-config:
+      id-type: assign_id  # 配置主键生成策略雪花算法
+      update-strategy: not_null  # 配置更新策略 只更新非空字段
+
+  redis:
+    host: 192.168.129.215
+    port: 6379
+    datebase: 0
+    jedis:
+      pool:
+        max-active: 8  # 最大连接数
+
+  kafka:
+    bootstrap-servers: 192.168.129.215:9092
+    producer:
+      # 发生错误重试次数
+      retries: 0
+      # 每次批量发送消息的数量
+      batch-size: 16384
+      # 生产者的缓存大小
+      buffer-memory: 33554432
+      # 键的序列化方式
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # 值的序列化方式
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      consumer:
+        # 键的反序列化
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        # 值的反序列化
+        value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+
+ParameterConfig:
+  #是否开启mysql作为中转
+  mysqlAsMq: true
+  #是否开启缓存
+  openCache: true
+  # 最大重试次数
+  maxRetryCount: 5
+  # 发送端邮箱账号
+  emailAccount: *********@qq.com
+  # 发送端邮箱密钥
+  emailAuthCode: ******************
+  # 邮箱服务器地址
+  emailHost: smtp.qq.com
+  # 邮箱服务器端口
+  emailPort: 587
+  # 锁等待时间
+  lockWaitTime: 30
+  # 锁持有时间
+  lockHoldTime: 30
+  # 锁的单位
+  lockUnit: SECONDS
+
+
+

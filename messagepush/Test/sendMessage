@@ -1,0 +1,27 @@
+
+
+ 消息测试用例
+{
+    "to": "*******@qq.com",
+    "subject": "发货通知",
+    "templateId":"1969997847403302912",
+    "templateData":{
+        "user_name": "小老虎",
+        "order_id": "123456"
+    },
+    "priority":3
+}
+
+
+{
+    "to": "*******@qq.com",
+    "subject": "逾期通知",
+    "templateId":"1970097032559464448",
+    "templateData":{
+        "user_name": "小老虎",
+        "account_id": "1234567899877",
+        "time": "2022-01-01 - 2022-02-01",
+        "money": "1000元"
+    },
+    "priority":3
+}
